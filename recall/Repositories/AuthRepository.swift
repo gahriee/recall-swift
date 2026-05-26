@@ -12,7 +12,7 @@ final class AuthRepository: AuthRepositoryProtocol {
 
     func register(email: String, password: String) async throws -> RecallUser {
         let result = try await auth.createUser(withEmail: email, password: password)
-        let user   = RecallUser(id: result.user.uid, email: email)!
+        let user   = RecallUser(id: result.user.uid, email: email)
         try await db.collection(Constants.users).document(user.id).setData(user.toMap)
         return user
     }
